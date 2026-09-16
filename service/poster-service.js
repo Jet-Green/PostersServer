@@ -82,11 +82,12 @@ module.exports = {
             // вызывает конфиликт с ботом в продакшене
             let poster = await PosterModel.findById(_id)
 
-            if (poster.eventLocation.name.includes("Удмуртская Респ, г Глазов")) {
+            // TG-отправка отключена (plpo) — функциональность пока не нужна.
+            // if (poster.eventLocation.name.includes("Удмуртская Респ, г Глазов")) {
 
-                telegramService.sendPost(poster)
+            //     telegramService.sendPost(poster)
 
-            }
+            // }
 
 
             // 2592000000 - 30 дней
