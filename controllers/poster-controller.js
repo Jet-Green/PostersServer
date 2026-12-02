@@ -26,27 +26,30 @@ module.exports = {
     },
     async moderatePoster(req, res, next) {
         try {
-            if (process.env.NODE_ENV === 'production') {
-                let poster = await PosterService.getById(req.query._id);
-                // console.log('poster',poster)
-                if (poster.eventLocation.name.includes("Удмуртская Респ, г Глазов")) {
-                    try {
-                        await vkapi.postInGroup(`${process.env.CLIENT_URL}/post?_id=${req.query._id}`, poster, 'Glazov');
-                    } catch (vkError) {
-                        console.error("Error posting in VK group:", vkError);
-                        // Handle the error or log it, but don't stop execution
-                    }
-                }
-
-                if (poster.eventLocation.name.includes("г Ижевск")) {
-                    try {
-                        await vkapi.postInGroup(`${process.env.CLIENT_URL}/post?_id=${req.query._id}`, poster, 'Izhevsk');
-                    } catch (vkError) {
-                        console.error("Error posting in VK group:", vkError);
-                        // Handle the error or log it, but don't stop execution
-                    }
-                }
-            }
+            // ВК-автопостинг отключён (plpo) — по требованию не публиковать в ВК.
+            // Одобрение афиши просто меняет статус, без постов в группы Глазова/Ижевска.
+            // Для возврата раскомментировать блок ниже.
+            // if (process.env.NODE_ENV === 'production') {
+            //     let poster = await PosterService.getById(req.query._id);
+            //     // console.log('poster',poster)
+            //     if (poster.eventLocation.name.includes("Удмуртская Респ, г Глазов")) {
+            //         try {
+            //             await vkapi.postInGroup(`${process.env.CLIENT_URL}/post?_id=${req.query._id}`, poster, 'Glazov');
+            //         } catch (vkError) {
+            //             console.error("Error posting in VK group:", vkError);
+            //             // Handle the error or log it, but don't stop execution
+            //         }
+            //     }
+            //
+            //     if (poster.eventLocation.name.includes("г Ижевск")) {
+            //         try {
+            //             await vkapi.postInGroup(`${process.env.CLIENT_URL}/post?_id=${req.query._id}`, poster, 'Izhevsk');
+            //         } catch (vkError) {
+            //             console.error("Error posting in VK group:", vkError);
+            //             // Handle the error or log it, but don't stop execution
+            //         }
+            //     }
+            // }
 
             // Regardless of the vkapi result, proceed to moderate the poster
             return res.json(await PosterService.moderatePoster(req.query._id, req.query.userId));
